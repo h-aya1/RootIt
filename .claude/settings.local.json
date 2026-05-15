@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c \":*)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(ls *.js)",
+      "Bash(node -e \":*)",
+      "Bash(psql --version)",
+      "Bash(psql -U postgres -h localhost -c \"\\\\l\")",
+      "Bash(psql \"postgresql://postgres:12345678@localhost:5432/postgres\" -c \"\\\\l\")",
+      "Bash(psql \"postgresql://postgres:12345678@localhost:5432/postgres\" -c \"CREATE DATABASE rootit;\")",
+      "Bash(npm run:*)",
+      "Bash(npx drizzle-kit:*)",
+      "Bash(psql \"postgresql://postgres:12345678@localhost:5432/rootit\" -c \"\\\\dt\")",
+      "Bash(curl -s http://localhost:8080/health)",
+      "Bash(cat \"C:/Users/acer/Desktop/RootIt/web/src/app/\\(auth\\)/login/page.tsx\")",
+      "Bash(cat \"C:/Users/acer/Desktop/RootIt/web/src/app/\\(auth\\)/signup/page.tsx\")",
+      "Bash(cat \"C:/Users/acer/Desktop/RootIt/web/src/app/\\(dashboard\\)/dashboard/page.tsx\")",
+      "Bash(cat \"C:/Users/acer/Desktop/RootIt/web/src/app/\\(dashboard\\)/history/page.tsx\")",
+      "Bash(cat \"C:/Users/acer/Desktop/RootIt/web/src/app/\\(dashboard\\)/diagnosis/[id]/page.tsx\")",
+      "Bash(cat \"C:/Users/acer/Desktop/RootIt/web/src/app/\\(dashboard\\)/settings/page.tsx\")",
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\acer\\\\Desktop\\\\RootIt\" -Recurse -Exclude \"node_modules\",\".git\",\".claude\" | Where-Object {$_.PSIsContainer -eq $false} | Select-Object FullName | Sort-Object FullName)"
+    ]
+  }
+}

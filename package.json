@@ -1,0 +1,15 @@
+{
+  "name": "rootit",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev:backend": "cd backend && npm run dev",
+    "dev:web": "cd web && npm run dev",
+    "dev:ext": "cd extension && npm run watch",
+    "install:all": "npm i && cd backend && npm i && cd ../web && npm i && cd ../extension && npm i",
+    "build:ext": "cd extension && npm run build",
+    "db:push": "cd backend && npm run db:push",
+    "db:generate": "cd backend && npm run db:generate",
+    "db:migrate": "cd backend && npm run db:migrate"
+  }
+}

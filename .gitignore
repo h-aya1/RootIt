@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+dist/
+.next/
+out/
+
+# Environment files — never commit real secrets
+.env
+.env.local
+.env.production
+.env.development
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.user
+
+# TypeScript
+*.tsbuildinfo
+
+# Drizzle migrations (generated — commit the SQL but not the meta)
+# Actually commit drizzle/ — it's the migration history
+# drizzle/
+
+# Extension compiled output (also in root of /extension)
+# background.js, content.js, popup.js, injected.js, types.js
+# are compiled from src/ — tracked in git for easy loading as unpacked extension

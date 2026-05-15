@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RootIt</title>
+  <style>
+    /* Design system — matches web app exactly */
+    :root {
+      --bg-dark: #0A0A0F;
+      --border-dark: #1C1C27;
+      --accent: #6E3BFF;
+      --success: #22C55E;
+      --warning: #F59E0B;
+      --critical: #EF4444;
+      --text-primary: #F0EFF4;
+      --text-secondary: #6B6B7B;
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 360px;
+      min-height: 480px;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .logo { display: flex; align-items: center; gap: 6px; }
+    .logo-mark {
+      width: 18px; height: 18px; border-radius: 4px;
+      background: linear-gradient(135deg, #6E3BFF 0%, #9B6BFF 100%);
+    }
+    .logo-name { font-size: 13px; font-weight: 600; }
+
+    .settings-btn {
+      background: none; border: none; cursor: pointer;
+      color: var(--text-secondary);
+      padding: 4px;
+      border-radius: 4px;
+      transition: color 0.15s, background 0.15s, transform 0.2s;
+    }
+    .settings-btn:hover { color: var(--text-primary); }
+    /* Active state — gear rotates 45deg and turns accent when panel is open */
+    .settings-btn.active {
+      color: var(--accent);
+      background: rgba(110,59,255,0.1);
+      transform: rotate(45deg);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .tab {
+      flex: 1; padding: 8px; text-align: center;
+      font-size: 12px; cursor: pointer;
+      border-bottom: 2px solid transparent;
+      color: var(--text-secondary);
+      transition: color 0.15s, border-color 0.15s;
+      background: none; border-top: none; border-left: none; border-right: none;
+    }
+    .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .tab:hover:not(.active) { color: var(--text-primary); }
+
+    /* Tab content */
+    .tab-panel { display: none; padding: 14px; }
+    .tab-panel.active { display: block; }
+
+    /* Status strip */
+    .status-strip {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 10px;
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+    }
+    .status-left { display: flex; align-items: center; gap: 6px; }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--success);
+    }
+    .dot.paused { background: var(--critical); }
+    .status-label { font-size: 11px; color: var(--text-secondary); }
+
+    .toggle-btn {
+      font-size: 11px; background: none; border: none; cursor: pointer;
+      color: var(--accent); padding: 0;
+    }
+
+    /* Counters */
+    .counters { display: flex; gap: 8px; margin-bottom: 12px; }
+    .counter {
+      flex: 1; border: 1px solid var(--border-dark);
+      border-radius: var(--radius); padding: 8px;
+      cursor: pointer; transition: border-color 0.15s;
+      background: none;
+    }
+    .counter:hover { border-color: var(--text-secondary); }
+    .counter-num { font-size: 18px; font-weight: 600; display: block; }
+    .counter-label { font-size: 11px; color: var(--text-secondary); }
+
+    /* Expanded raw list */
+    .raw-list {
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      max-height: 120px;
+      overflow-y: auto;
+      display: none;
+    }
+    .raw-list.open { display: block; }
+    .raw-item {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border-dark);
+      font-size: 10px;
+      font-family: monospace;
+      color: var(--text-secondary);
+      word-break: break-all;
+    }
+    .raw-item:last-child { border-bottom: none; }
+    .raw-item.error { color: var(--critical); }
+
+    /* Inputs */
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 11px; color: var(--text-secondary); margin-bottom: 4px; }
+    .field textarea {
+      width: 100%; background: transparent;
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius); padding: 8px;
+      color: var(--text-primary); font-size: 12px;
+      resize: none; font-family: inherit;
+      transition: border-color 0.15s;
+    }
+    .field textarea:focus { outline: none; border-color: var(--accent); }
+
+    /* Code snippet toggle */
+    .snippet-toggle {
+      font-size: 11px; color: var(--accent);
+      background: none; border: none; cursor: pointer;
+      padding: 0; margin-bottom: 10px;
+    }
+    .snippet-field { display: none; }
+    .snippet-field.open { display: block; }
+    .snippet-field textarea { font-family: monospace; }
+
+    /* Diagnose button */
+    .diagnose-btn {
+      width: 100%; padding: 10px;
+      background: linear-gradient(135deg, #6E3BFF 0%, #9B6BFF 100%);
+      border: none; border-radius: var(--radius);
+      color: white; font-size: 13px; font-weight: 500;
+      cursor: pointer; transition: opacity 0.15s;
+    }
+    .diagnose-btn:hover { opacity: 0.9; }
+    .diagnose-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Result card */
+    .result-card {
+      margin-top: 12px;
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      overflow: hidden;
+      animation: slideUp 0.15s ease;
+      display: none;
+    }
+    .result-card.visible { display: block; }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-header {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border-dark);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .badge {
+      font-size: 10px; font-family: monospace;
+      padding: 2px 6px; border-radius: 4px; border: 1px solid;
+    }
+    .badge-state { background: rgba(110,59,255,0.1); color: #6E3BFF; border-color: rgba(110,59,255,0.2); }
+    .badge-network { background: rgba(59,130,246,0.1); color: #60a5fa; border-color: rgba(59,130,246,0.2); }
+    .badge-auth { background: rgba(245,158,11,0.1); color: #F59E0B; border-color: rgba(245,158,11,0.2); }
+    .badge-server { background: rgba(239,68,68,0.1); color: #EF4444; border-color: rgba(239,68,68,0.2); }
+    .badge-default { background: rgba(107,107,123,0.1); color: #6B6B7B; border-color: rgba(107,107,123,0.2); }
+
+    .result-body { padding: 10px 12px; }
+    .where-to { font-size: 11px; color: var(--text-secondary); margin-bottom: 8px; }
+
+    .copy-box {
+      background: rgba(110,59,255,0.05);
+      border: 1px solid rgba(110,59,255,0.2);
+      border-radius: 6px; padding: 8px 10px;
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .copy-text { font-size: 10px; font-family: monospace; flex: 1; line-height: 1.5; }
+    .copy-btn {
+      font-size: 10px; color: var(--accent);
+      background: none; border: none; cursor: pointer;
+      padding: 0; white-space: nowrap; flex-shrink: 0;
+    }
+
+    /* History tab */
+    .history-empty { font-size: 11px; color: var(--text-secondary); padding: 20px 0; text-align: center; }
+    .history-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 0; border-bottom: 1px solid var(--border-dark);
+      cursor: pointer;
+    }
+    .history-item:last-child { border-bottom: none; }
+    .history-summary { font-size: 11px; color: var(--text-secondary); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .history-time { font-size: 10px; color: var(--text-secondary); flex-shrink: 0; font-family: monospace; }
+
+    /* Settings panel */
+    .settings-panel {
+      display: none;
+      padding: 14px;
+      border-top: 1px solid var(--border-dark);
+    }
+    .settings-panel.open { display: block; }
+    .settings-panel .field input {
+      width: 100%; background: transparent;
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius); padding: 6px 8px;
+      color: var(--text-primary); font-size: 12px;
+      font-family: monospace;
+    }
+    .settings-panel .field input:focus { outline: none; border-color: var(--accent); }
+    .save-settings-btn {
+      font-size: 11px; color: var(--accent);
+      background: none; border: none; cursor: pointer;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <div class="logo-mark"></div>
+      <span class="logo-name">RootIt</span>
+    </div>
+    <button class="settings-btn" id="settingsToggle" title="Settings">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="8" cy="8" r="2.5"/>
+        <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M3.05 12.95l1.41-1.41M11.54 4.46l1.41-1.41" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Settings panel (inline, not a modal) -->
+  <div class="settings-panel" id="settingsPanel">
+    <div class="field">
+      <label>API URL</label>
+      <input type="text" id="apiUrlInput" placeholder="http://localhost:8080" />
+    </div>
+    <div class="field">
+      <label>Web App URL</label>
+      <input type="text" id="webAppUrlInput" placeholder="http://localhost:3000" />
+    </div>
+    <div class="field">
+      <label>Access Token (auto-synced on login)</label>
+      <input type="password" id="tokenInput" placeholder="Paste your token if needed" />
+    </div>
+    <button class="save-settings-btn" id="saveSettings">Save settings</button>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" data-tab="diagnose">Diagnose</button>
+    <button class="tab" data-tab="history">History</button>
+  </div>
+
+  <!-- Diagnose tab -->
+  <div class="tab-panel active" id="tab-diagnose">
+    <!-- Status strip -->
+    <div class="status-strip">
+      <div class="status-left">
+        <div class="dot" id="statusDot"></div>
+        <span class="status-label" id="statusLabel">Capturing</span>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button class="toggle-btn" id="toggleCapture">Pause</button>
+        <button class="toggle-btn" id="clearCapture" style="color:var(--text-secondary);">Clear</button>
+      </div>
+    </div>
+
+    <!-- Counters -->
+    <div class="counters">
+      <button class="counter" id="errorsCounter">
+        <span class="counter-num" id="errorsCount">0</span>
+        <span class="counter-label">errors</span>
+      </button>
+      <button class="counter" id="requestsCounter">
+        <span class="counter-num" id="requestsCount">0</span>
+        <span class="counter-label">requests</span>
+      </button>
+    </div>
+
+    <!-- Raw lists (collapsed by default) -->
+    <div class="raw-list" id="errorsList"></div>
+    <div class="raw-list" id="requestsList"></div>
+
+    <!-- Inputs -->
+    <div class="field">
+      <label>What did you expect?</label>
+      <textarea id="expectedInput" rows="2" placeholder="e.g. The posts list renders on screen"></textarea>
+    </div>
+    <div class="field">
+      <label>What actually happened?</label>
+      <textarea id="actualInput" rows="2" placeholder="e.g. Blank screen, no error shown"></textarea>
+    </div>
+
+    <button class="snippet-toggle" id="snippetToggle">+ Add code snippet</button>
+    <div class="snippet-field" id="snippetField">
+      <div class="field">
+        <label>Code snippet (optional)</label>
+        <textarea id="snippetInput" rows="4" placeholder="Paste relevant code here…"></textarea>
+      </div>
+    </div>
+
+    <button class="diagnose-btn" id="diagnoseBtn">Diagnose</button>
+
+    <!-- Result card (hidden until diagnosis runs) -->
+    <div class="result-card" id="resultCard">
+      <div class="result-header">
+        <span class="badge" id="resultBadge">Category</span>
+        <span id="aiLabel" style="font-size:10px;color:var(--text-secondary);display:none;">AI</span>
+      </div>
+      <div class="result-body">
+        <p class="where-to" id="resultWhereTo"></p>
+        <div class="copy-box">
+          <span class="copy-text" id="resultQuestion"></span>
+          <button class="copy-btn" id="copyBtn">Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- History tab -->
+  <div class="tab-panel" id="tab-history">
+    <div id="historyContent"></div>
+  </div>
+
+  <!-- type="module" required — popup.js is compiled as an ES module (export {})
+       and will silently throw a SyntaxError as a plain script -->
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
